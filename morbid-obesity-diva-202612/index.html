@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>초고도 비만 정맥천자·채혈 최신 장비 리포트 (2026.12)</title>
+<style>
+  :root {
+    --navy: #003366;
+    --navy-dark: #002244;
+    --steel: #5B9BD5;
+    --steel-light: #EBF3FA;
+    --bg: #FDFAF5;
+    --card: #FFFFFF;
+    --text: #1A2433;
+    --muted: #5A6779;
+    --border: #DCE4EE;
+    --success: #1B7A4E;
+    --success-bg: #E8F6EF;
+    --warn: #B86B00;
+    --warn-bg: #FFF5E5;
+    --danger: #B42318;
+    --danger-bg: #FEF0EE;
+    --shadow: 0 4px 18px rgba(0, 51, 102, 0.07);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(0, 51, 102, 0.96);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+  }
+  .brand-badge {
+    background: var(--steel);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-top {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-top:hover { background: rgba(255,255,255,0.24); }
+
+  /* Container */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0A4A82 65%, #1E639E 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 34px 30px;
+    box-shadow: 0 10px 28px rgba(0, 51, 102, 0.16);
+    margin-bottom: 26px;
+  }
+  .hero-meta {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+  .hero h1 {
+    font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 0.96rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 820px;
+    margin-bottom: 22px;
+  }
+  .hero-summary {
+    background: rgba(255,255,255,0.12);
+    border-left: 4px solid #8CC5F8;
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .kpi-value.warn { color: var(--danger); }
+  .kpi-value.good { color: var(--success); }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--steel-light);
+  }
+  .section-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  /* Depth Simulator */
+  .sim-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .sim-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #F6F9FC;
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sim-btn:hover { border-color: var(--steel); }
+  .sim-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .sim-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .sim-svg-wrap {
+    background: #F8FAFD;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    overflow: hidden;
+  }
+  .sim-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .sim-info {
+    background: var(--steel-light);
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid #D3E3F5;
+  }
+  .sim-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .badge-best { background: var(--success-bg); color: var(--success); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-bad { background: var(--danger-bg); color: var(--danger); }
+  .sim-info h3 {
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .sim-info p {
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .sim-metric-list {
+    list-style: none;
+    font-size: 0.83rem;
+    border-top: 1px solid rgba(0,51,102,0.12);
+    padding-top: 10px;
+  }
+  .sim-metric-list li {
+    margin-bottom: 5px;
+  }
+
+  /* Bar Chart */
+  .chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .chart-row {
+    background: #FAFBFD;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .chart-row:hover {
+    border-color: var(--steel);
+    transform: translateY(-1px);
+  }
+  .chart-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .chart-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--navy);
+  }
+  .chart-cohort {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .chart-val {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--navy);
+  }
+  .bar-track {
+    width: 100%;
+    height: 14px;
+    background: #E8EEF5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+  .bar-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Filter & Cards */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: var(--steel);
+    color: #fff;
+    border-color: var(--steel);
+  }
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .device-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .device-card.hidden { display: none; }
+  .device-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .device-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .device-stars {
+    font-size: 0.78rem;
+    color: var(--warn);
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  .device-models {
+    font-size: 0.82rem;
+    color: var(--steel);
+    font-weight: 700;
+  }
+  .device-desc {
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+  .device-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    min-width: 720px;
+  }
+  th, td {
+    padding: 11px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:nth-child(even) td { background: #FAFBFD; }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Strategy Box */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .strategy-box {
+    border-radius: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+  }
+  .strategy-box.reimb {
+    background: #FFF9F0;
+    border-color: #F2D7AE;
+  }
+  .strategy-box.clinic {
+    background: #F2F8FD;
+    border-color: #C7DFF5;
+  }
+  .strategy-box h3 {
+    font-size: 0.98rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .strategy-box ul {
+    padding-left: 18px;
+    font-size: 0.86rem;
+  }
+  .strategy-box li { margin-bottom: 7px; }
+
+  /* References */
+  .ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ref-list a {
+    display: block;
+    padding: 10px 14px;
+    background: #F8FAFD;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+    word-break: break-word;
+  }
+  .ref-list a:hover {
+    background: var(--steel-light);
+    border-color: var(--steel);
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .sim-layout { grid-template-columns: 1fr; }
+    .device-grid { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .hero { padding: 24px 18px; }
+    .section { padding: 18px 16px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .sim-tabs, .filter-bar { display: none !important; }
+    body { background: #fff; }
+    .section, .kpi-card { box-shadow: none; break-inside: avoid; }
+    .device-card.hidden { display: flex !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>초고도 비만 DIVA 장비 리포트</span>
+      <span class="brand-badge">2026.12 기준</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-top" type="button" onclick="copyLink()">링크 복사</button>
+      <button class="btn-top" type="button" onclick="window.print()">인쇄 / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-meta">Morbid Obesity (BMI &ge; 40 kg/m&sup2;) &middot; Difficult IV Access (DIVA) &amp; Phlebotomy</div>
+    <h1>초고도 비만 환자 정맥천자·채혈<br>최신 의료장비 및 국내 실무 리포트</h1>
+    <p>피하지방층이 두꺼운 초고도 비만 환자에서 정맥로 확보(IV cannulation)와 채혈(phlebotomy)의 난이도를 해결하기 위해 미국·글로벌 및 국내 임상 현장에 도입된 최신 기술과 급여 현실을 정리했습니다.</p>
+    <div class="hero-summary">
+      <strong>핵심 결론:</strong> 근적외선 정맥투시기(NIR)는 최대 투과 깊이(10 mm) 한계로 초고도 비만에서는 실효성이 떨어집니다. 현재 표준은 <strong>고주파 선형 휴대용 초음파(USGPIV) + 64 mm 장형 카테터</strong> 조합이며, 미국에서는 2026년 8월 FDA De Novo 승인을 받은 <strong>자율 채혈 로봇(Vitestro Aletta)</strong>이 상용화 단계에 진입했습니다.
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpi-grid" aria-label="핵심 지표">
+    <div class="kpi-card">
+      <div class="kpi-label">글로벌 임상 표준</div>
+      <div class="kpi-value">USGPIV</div>
+      <div class="kpi-sub">INS &middot; ACEP &middot; AIUM 가이드라인 공통 권고 (★★★★★)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">자율 채혈 로봇 (비만군)</div>
+      <div class="kpi-value good">97.4%</div>
+      <div class="kpi-sub">Vitestro Aletta BMI &gt; 30군 1차 성공률 (FDA 2026.08 승인)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">심부 정맥 전용 카테터</div>
+      <div class="kpi-value">64 mm</div>
+      <div class="kpi-sub">표준(30–32 mm) 대비 혈관 내 2.75 cm 이상 잔존 확보</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">근적외선(NIR) 투과 한계</div>
+      <div class="kpi-value warn">&le; 10 mm</div>
+      <div class="kpi-sub">LED 투과기 최대 6 mm — 초고도 비만 심부 정맥 탐지 불가</div>
+    </div>
+  </section>
+
+  <!-- Interactive Depth Simulator -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">1. 피부–정맥 깊이별 장비 투과 범위 시뮬레이터</h2>
+      <span class="section-sub">아래 장비 버튼을 눌러 초고도 비만 피하지방층(15–25 mm+) 도달 여부를 비교하세요.</span>
+    </div>
+
+    <div class="sim-tabs" role="tablist">
+      <button class="sim-btn active" type="button" data-mode="usgpiv" onclick="setSim('usgpiv')">USGPIV + 64mm 장형 카테터</button>
+      <button class="sim-btn" type="button" data-mode="std" onclick="setSim('std')">표준 카테터 (30–32mm)</button>
+      <button class="sim-btn" type="button" data-mode="nir" onclick="setSim('nir')">근적외선 정맥투시기 (NIR)</button>
+      <button class="sim-btn" type="button" data-mode="led" onclick="setSim('led')">LED 경피투과기</button>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-svg-wrap">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="피부-피하지방-심부정맥 단면 및 장비 도달 깊이 도식">
+          <!-- Depth scale background -->
+          <rect x="0" y="0" width="520" height="300" fill="#F8FAFD"/>
+          <!-- Skin layer (0-3mm) -->
+          <rect x="60" y="40" width="430" height="22" fill="#F4D3B8" stroke="#D9B08C" stroke-width="1"/>
+          <text x="72" y="55" font-size="11" font-weight="700" fill="#6E4726">표피·진피 (Skin, 0–3 mm)</text>
+
+          <!-- Subcutaneous fat layer (3-22mm) -->
+          <rect x="60" y="62" width="430" height="128" fill="#FCE8B2" stroke="#E5C878" stroke-width="1"/>
+          <text x="72" y="82" font-size="11" font-weight="700" fill="#7D5A00">두꺼운 피하지방층 (Subcutaneous Fat, 초고도 비만 15–25 mm+)</text>
+
+          <!-- Deep fascia & muscle layer (22-35mm) -->
+          <rect x="60" y="190" width="430" height="90" fill="#E8C6C8" stroke="#CFA3A6" stroke-width="1"/>
+          <text x="72" y="266" font-size="11" font-weight="700" fill="#7A3238">심부 근막·근육층 (Deep Fascia &amp; Muscle)</text>
+
+          <!-- Target Deep Vein (at ~20mm depth) -->
+          <ellipse cx="305" cy="196" rx="34" ry="15" fill="#2E6DA4" stroke="#003366" stroke-width="2.5"/>
+          <text x="305" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">심부 정맥</text>
+          <text x="352" y="199" font-size="10.5" font-weight="700" fill="#003366">Basilic / Brachial Vein (~20 mm)</text>
+
+          <!-- Depth axis ticks -->
+          <line x1="48" y1="40" x2="48" y2="280" stroke="#5A6779" stroke-width="1.5"/>
+          <text x="42" y="44" text-anchor="end" font-size="10" fill="#5A6779">0mm</text>
+          <text x="42" y="88" text-anchor="end" font-size="10" fill="#5A6779">6mm</text>
+          <text x="42" y="116" text-anchor="end" font-size="10" fill="#5A6779">10mm</text>
+          <text x="42" y="196" text-anchor="end" font-size="10" font-weight="700" fill="#003366">20mm</text>
+          <text x="42" y="276" text-anchor="end" font-size="10" fill="#5A6779">30mm</text>
+
+          <!-- Dynamic overlay group -->
+          <g id="sim-layer-usgpiv">
+            <!-- Ultrasound cone -->
+            <polygon points="245,40 365,40 410,255 200,255" fill="rgba(91,155,213,0.22)" stroke="#5B9BD5" stroke-dasharray="4 3" stroke-width="1.5"/>
+            <rect x="265" y="16" width="80" height="24" rx="5" fill="#003366"/>
+            <text x="305" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">선형 초음파</text>
+            <!-- 64mm catheter at 45 deg reaching well inside vein -->
+            <line x1="150" y1="40" x2="318" y2="196" stroke="#1B7A4E" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="318" cy="196" r="5" fill="#1B7A4E"/>
+            <rect x="75" y="122" width="142" height="40" rx="6" fill="#E8F6EF" stroke="#1B7A4E"/>
+            <text x="146" y="139" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B7A4E">64 mm 장형 카테터</text>
+            <text x="146" y="154" text-anchor="middle" font-size="9.5" fill="#1B7A4E">혈관 내 2.75 cm+ 안정 거치</text>
+          </g>
+
+          <g id="sim-layer-std" style="display:none;">
+            <line x1="175" y1="40" x2="282" y2="182" stroke="#B86B00" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="282" cy="182" r="5" fill="#B86B00"/>
+            <rect x="76" y="114" width="154" height="44" rx="6" fill="#FFF5E5" stroke="#B86B00"/>
+            <text x="153" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B86B00">표준 카테터 (30–32 mm)</text>
+            <text x="153" y="148" text-anchor="middle" font-size="9.5" fill="#B86B00">도달 부족 / 조기 일탈·침윤 위험</text>
+          </g>
+
+          <g id="sim-layer-nir" style="display:none;">
+            <rect x="60" y="40" width="430" height="76" fill="rgba(180,35,24,0.14)"/>
+            <line x1="60" y1="116" x2="490" y2="116" stroke="#B42318" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="235" y="14" width="140" height="24" rx="5" fill="#B42318"/>
+            <text x="305" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">근적외선 (NIR) 투시기</text>
+            <rect x="190" y="128" width="230" height="36" rx="6" fill="#FEF0EE" stroke="#B42318"/>
+            <text x="305" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">최대 투과 한계: 약 10 mm</text>
+            <text x="305" y="158" text-anchor="middle" font-size="9.5" fill="#B42318">심부 정맥(20 mm) 시각화 불가</text>
+          </g>
+
+          <g id="sim-layer-led" style="display:none;">
+            <rect x="60" y="40" width="430" height="48" fill="rgba(180,35,24,0.16)"/>
+            <line x1="60" y1="88" x2="490" y2="88" stroke="#B42318" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="240" y="14" width="130" height="24" rx="5" fill="#B42318"/>
+            <text x="305" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">LED 경피투과기</text>
+            <rect x="195" y="102" width="220" height="36" rx="6" fill="#FEF0EE" stroke="#B42318"/>
+            <text x="305" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">최대 투과 한계: 약 6 mm</text>
+            <text x="305" y="132" text-anchor="middle" font-size="9.5" fill="#B42318">표재 정맥 전용 — 초고도 비만 부적합</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sim-info" id="sim-info-box">
+        <span class="sim-badge badge-best" id="sim-badge">초고도 비만 최상 (표준)</span>
+        <h3 id="sim-title">고주파 선형 초음파(USGPIV) + 64 mm 장형 카테터</h3>
+        <p id="sim-desc">수 cm 깊이의 심부 척측·요측피정맥을 실시간 단축/장축 영상으로 확인하며 천자합니다. 64 mm 장형 카테터를 사용하면 45도 천자 시에도 혈관 내 잔존 길이(2.75 cm 이상)를 안정적으로 확보할 수 있습니다.</p>
+        <ul class="sim-metric-list" id="sim-metrics">
+          <li><strong>유효 깊이:</strong> 수 cm 이상 (고주파 10–15 MHz 선형 프로브)</li>
+          <li><strong>대표 장비:</strong> Butterfly iQ3, GE Vscan Air, SONON 500L + B. Braun Deep Access 64 mm</li>
+          <li><strong>근거 수준:</strong> ★★★★★ (INS·ACEP·AIUM 가이드라인 표준 권고)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Rate Chart -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">2. DIVA·비만 환자군 기술별 1차 천자 성공률 (개별 문헌 참고치)</h2>
+      <span class="section-sub">막대를 클릭하거나 올리면 해당 코호트 근거를 확인할 수 있습니다.</span>
+    </div>
+
+    <div class="chart-list">
+      <div class="chart-row" title="Vitestro Aletta 자율 채혈 로봇 (ADOPT 2026, BMI 30 초과 하위군)">
+        <div class="chart-top">
+          <div>
+            <span class="chart-name">자율 채혈 로봇 (Vitestro Aletta)</span>
+            <span class="chart-cohort"> &middot; BMI &gt; 30 하위군 (ADOPT 2026, ★★★☆☆)</span>
+          </div>
+          <span class="chart-val">97.4%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:97.4%; background: linear-gradient(90deg, #1B7A4E, #2FA36B);"></div></div>
+      </div>
+
+      <div class="chart-row" title="바늘 추적 휴대용 초음파 (전향적 다기관 관찰연구, DIVA 156명, 2025)">
+        <div class="chart-top">
+          <div>
+            <span class="chart-name">바늘 추적 휴대용 초음파</span>
+            <span class="chart-cohort"> &middot; 전체 DIVA 156명 (MDER 2025, ★★★☆☆)</span>
+          </div>
+          <span class="chart-val">88.5%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:88.5%; background: linear-gradient(90deg, #003366, #326FA8);"></div></div>
+      </div>
+
+      <div class="chart-row" title="일반 초음파 유도 PIV (DIVA 메타분석/임상 하한 참고)">
+        <div class="chart-top">
+          <div>
+            <span class="chart-name">일반 초음파 유도 천자 (USGPIV)</span>
+            <span class="chart-cohort"> &middot; DIVA 문헌 보고 80% 이상 (메타분석, ★★★★★)</span>
+          </div>
+          <span class="chart-val">80.0%+</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:80.0%; background: linear-gradient(90deg, #5B9BD5, #7CB4E6);"></div></div>
+      </div>
+
+      <div class="chart-row" title="전통적 촉진·육안 천자 (비만 대조군 참고치)">
+        <div class="chart-top">
+          <div>
+            <span class="chart-name">전통적 육안·촉진 천자</span>
+            <span class="chart-cohort"> &middot; 비만 환자 대조 참고치</span>
+          </div>
+          <span class="chart-val">55.0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:55.0%; background: linear-gradient(90deg, #A3B1C2, #C0CBD8);"></div></div>
+      </div>
+    </div>
+
+    <div class="bar-note">
+      ⚠️ <strong>해석 주의:</strong> 위 수치는 직접 비교 무작위대조시험(head-to-head RCT)이 아닌 각 장비·기법의 개별 연구 코호트에서 보고된 대표 성공률 참고치입니다. 특히 자율 채혈 로봇은 채혈 전용(phlebotomy)이며 정맥로 거치(cannulation)와는 적응증이 다릅니다.
+    </div>
+  </section>
+
+  <!-- Device Cards with Filter -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">3. 카테고리별 최신 장비 상세 분석</h2>
+      <span class="section-sub">목적·적합성에 따라 필터링하여 확인하세요.</span>
+    </div>
+
+    <div class="filter-bar" role="tablist">
+      <button class="filter-btn active" type="button" onclick="filterCards('all', this)">전체 (6)</button>
+      <button class="filter-btn" type="button" onclick="filterCards('best', this)">최상 적합</button>
+      <button class="filter-btn" type="button" onclick="filterCards('blood', this)">채혈 전용</button>
+      <button class="filter-btn" type="button" onclick="filterCards('limit', this)">한계 장비</button>
+    </div>
+
+    <div class="device-grid">
+      <article class="device-card" data-cat="best">
+        <div class="device-head">
+          <div class="device-title">휴대용 초음파 + AI 바늘 추적</div>
+          <div class="device-stars">★★★★★ / ★★★☆☆</div>
+        </div>
+        <div class="device-models">Butterfly iQ3, GE Vscan Air, Clarius L15/L20, 힐세리온 SONON 500L</div>
+        <p class="device-desc">고주파 선형 프로브로 심부 정맥을 실시간 시각화합니다. Butterfly iQ3의 양면 영상(Biplane Imaging)이나 바늘 추적 기능을 활용하면 단축·장축을 동시에 보며 후벽 관통(posterior wall puncture)을 줄일 수 있습니다.</p>
+        <div class="device-meta">
+          <span><strong>적합성:</strong> <span class="tag badge-best">최상 (임상 표준)</span></span>
+          <span><strong>국내/미국:</strong> FDA 승인 / 국내 SONON·Vscan Air 유통 (iQ3 국내 유통 ⚠️ 확인 필요)</span>
+        </div>
+      </article>
+
+      <article class="device-card" data-cat="best">
+        <div class="device-head">
+          <div class="device-title">64 mm 장형 심부정맥 카테터</div>
+          <div class="device-stars">★★★★☆</div>
+        </div>
+        <div class="device-models">B. Braun Introcan Safety&reg; 2 Deep Access (18–22G &times; 64 mm)</div>
+        <p class="device-desc">피부–정맥 수직 거리가 1.5–2.5 cm를 넘는 초고도 비만 환자에서 혈관 내 잔존 길이(2.75 cm 이상)를 확보해 조기 일탈과 침윤을 예방합니다. 다중 접근 지혈 밸브 및 300 PSI 조영제 인젝터 대응 사양을 갖췄습니다.</p>
+        <div class="device-meta">
+          <span><strong>적합성:</strong> <span class="tag badge-best">최상 (필수 소모품)</span></span>
+          <span><strong>국내/미국:</strong> FDA 승인 / 국내 동일 규격 유통 여부 ⚠️ 확인 필요</span>
+        </div>
+      </article>
+
+      <article class="device-card" data-cat="blood">
+        <div class="device-head">
+          <div class="device-title">자율 채혈 로봇 (ARPD)</div>
+          <div class="device-stars">★★★☆☆</div>
+        </div>
+        <div class="device-models">Vitestro Aletta&reg; (네덜란드)</div>
+        <p class="device-desc">근적외선(NIR) + 초음파 + 도플러를 융합해 심부 혈관을 3D 재구성한 뒤, AI 로봇팔이 지혈대 압박부터 천자·채혈관 교체·지혈까지 전 과정을 자율 수행합니다. ADOPT 연구에서 BMI &gt; 30군 97.4%, 자가보고 DIVA군 92.7%의 1차 성공률을 기록했습니다.</p>
+        <div class="device-meta">
+          <span><strong>적합성:</strong> <span class="tag badge-best">상 (채혈 전용, 라인 확보 불가)</span></span>
+          <span><strong>국내/미국:</strong> FDA De Novo 승인 (2026.08.19, DEN250046) / 국내 미도입 (미확인)</span>
+        </div>
+      </article>
+
+      <article class="device-card" data-cat="blood">
+        <div class="device-head">
+          <div class="device-title">기존 라인 무바늘 채혈 장치</div>
+          <div class="device-stars">★★★☆☆</div>
+        </div>
+        <div class="device-models">BD PIVO&trade; Pro</div>
+        <p class="device-desc">이미 거치된 말초정맥 카테터 허브에 연결해 유연한 내부 캐뉼라를 혈관 안쪽으로 전진시켜 채혈합니다. 입원·수액 치료 중인 초고도 비만 환자의 반복적인 정맥 재천자 부담을 없앨 수 있습니다.</p>
+        <div class="device-meta">
+          <span><strong>적합성:</strong> <span class="tag badge-best">상 (입원·반복 채혈 시)</span></span>
+          <span><strong>국내/미국:</strong> FDA 승인 / 국내 도입 ⚠️ 확인 필요</span>
+        </div>
+      </article>
+
+      <article class="device-card" data-cat="blood limit">
+        <div class="device-head">
+          <div class="device-title">대용량 모세혈관 채혈 장치</div>
+          <div class="device-stars">★★★☆☆</div>
+        </div>
+        <div class="device-models">Tasso+, YourBio TAP&reg; Micro Select, BD MiniDraw</div>
+        <p class="device-desc">상완 피부에 부착 후 미세 란셋(1 mm)과 진공 음압으로 250–500 &mu;L 전혈을 무통에 가깝게 채취합니다. 일반 화학·지질 패널에 승인된 제품이 있으나, 칼륨(K+), AST, 혈소판 등 용혈·검체 질 민감 종목은 오차 위험이 있어 제한적입니다.</p>
+        <div class="device-meta">
+          <span><strong>적합성:</strong> <span class="tag badge-warn">중 (검사 종목 제한, 라인 확보 불가)</span></span>
+          <span><strong>국내/미국:</strong> FDA 510(k) 승인 / 국내 허가·유통 미확인</span>
+        </div>
+      </article>
+
+      <article class="device-card" data-cat="limit">
+        <div class="device-head">
+          <div class="device-title">정맥투시기 (NIR / LED 투과)</div>
+          <div class="device-stars">★★★★☆</div>
+        </div>
+        <div class="device-models">AccuVein AV500, VeinViewer Flex, Veinlite</div>
+        <p class="device-desc">소아 DIVA군에서는 유용성이 입증되었으나, 근적외선 반사(최대 10 mm) 및 LED 경피투과(최대 6 mm)의 물리적 투과 한계 때문에 피하지방이 두꺼운 성인 초고도 비만 환자의 심부 정맥 탐지에는 부적합합니다.</p>
+        <div class="device-meta">
+          <span><strong>적합성:</strong> <span class="tag badge-bad">하 (피하지방 투과 한계)</span></span>
+          <span><strong>국내/미국:</strong> FDA 승인 / 국내 식약처 허가·유통 중</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Summary Table -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">4. 장비별 핵심 사양 총괄 비교표</h2>
+      <span class="section-sub">좌우로 스크롤하여 전체 항목을 확인할 수 있습니다.</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>분류</th>
+            <th>대표 장비</th>
+            <th>기전 및 유효 깊이</th>
+            <th>초고도 비만 적합성</th>
+            <th>미국 FDA / 국내 현황 (2026.12)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>휴대용 초음파 + 바늘 추적</strong></td>
+            <td>Butterfly iQ3, Vscan Air, Clarius L15/L20, SONON 500L</td>
+            <td>고주파 선형 프로브 심부 정맥 실시간 확인 (수 cm)</td>
+            <td><span class="tag badge-best">최상 (표준)</span></td>
+            <td>FDA 승인 / 국내 SONON·Vscan Air 유통 (iQ3 ⚠️ 확인 필요)</td>
+          </tr>
+          <tr>
+            <td><strong>자율 채혈 로봇 (ARPD)</strong></td>
+            <td>Vitestro Aletta&reg;</td>
+            <td>NIR + 초음파 + 도플러 융합 AI 자율 채혈</td>
+            <td><span class="tag badge-best">상 (채혈 전용)</span></td>
+            <td>FDA De Novo (2026.08.19, DEN250046) / 국내 미확인</td>
+          </tr>
+          <tr>
+            <td><strong>장형 심부정맥 카테터</strong></td>
+            <td>B. Braun Introcan Safety&reg; 2 Deep Access</td>
+            <td>18–22G &times; 64 mm, 혈관 내 2.75 cm+ 잔존</td>
+            <td><span class="tag badge-best">최상 (필수)</span></td>
+            <td>FDA 승인 / 국내 동일 규격 유통 ⚠️ 확인 필요</td>
+          </tr>
+          <tr>
+            <td><strong>기존 라인 무바늘 채혈</strong></td>
+            <td>BD PIVO&trade; Pro</td>
+            <td>거치된 PIV 허브 통해 내부 캐뉼라 전진 채혈</td>
+            <td><span class="tag badge-best">상 (반복 채혈)</span></td>
+            <td>FDA 승인 / 국내 도입 ⚠️ 확인 필요</td>
+          </tr>
+          <tr>
+            <td><strong>대용량 모세혈관 채혈</strong></td>
+            <td>Tasso+, TAP&reg; Micro Select, BD MiniDraw</td>
+            <td>1 mm 미세 란셋 + 진공 음압 (250–500 &mu;L)</td>
+            <td><span class="tag badge-warn">중 (종목 제한)</span></td>
+            <td>FDA 510(k) 승인 / 국내 허가·유통 미확인</td>
+          </tr>
+          <tr>
+            <td><strong>정맥투시기 (NIR / LED)</strong></td>
+            <td>AccuVein AV500, VeinViewer, Veinlite</td>
+            <td>NIR 최대 10 mm / LED 최대 6 mm 표재 정맥</td>
+            <td><span class="tag badge-bad">하 (투과 한계)</span></td>
+            <td>FDA 승인 / 국내 식약처 허가·유통 중</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Domestic Clinic Strategy -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">5. 국내 개원가(의원급) 실무 도입 및 급여 현실</h2>
+      <span class="section-sub">2026년 12월 기준</span>
+    </div>
+    <div class="strategy-grid">
+      <div class="strategy-box reimb">
+        <h3>건강보험 급여 및 심사 주의사항 (확인)</h3>
+        <ul>
+          <li>건강보험심사평가원 초음파 급여기준상 <strong>천자·주사 등 처치 보조 목적의 유도초음파(ultrasound guidance)는 별도 급여 대상이 아닙니다.</strong></li>
+          <li>초고도 비만 환자의 채혈 또는 정맥로 확보를 위해 초음파를 사용하더라도 추가 급여 청구는 불가(기존 행위료 포괄)하며, 임의비급여 산정 소지가 있어 주의가 필요합니다(세부 고시번호 및 예외 인정 여부 ⚠️ 확인 필요).</li>
+        </ul>
+      </div>
+      <div class="strategy-box clinic">
+        <h3>의원급 현실적 최적 조합 (추정/제안)</h3>
+        <ul>
+          <li><strong>1순위 실무 조합:</strong> 원내 기존 초음파의 고주파 선형 프로브(10–15 MHz) 또는 국산 무선 휴대용 초음파(SONON 500L, Vscan Air 등) + <strong>장형 말초정맥 카테터(50–64 mm)</strong> 소량 비치.</li>
+          <li><strong>비용 대비 주의:</strong> 초고도 비만 대응만을 목적으로 고가의 근적외선 정맥투시기(AccuVein 등)를 신규 도입하는 것은 피하지방 투과 한계상 효율이 낮습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- References -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">6. 주요 참고 원문 링크</h2>
+      <span class="section-sub">클릭 시 외부 원문 페이지로 이동합니다.</span>
+    </div>
+    <ul class="ref-list">
+      <li><a href="https://www.accessdata.fda.gov/cdrh_docs/pdf25/DEN250046.pdf" target="_blank" rel="noopener noreferrer">1. FDA De Novo Authorization — Vitestro Aletta (DEN250046, 2026.08.19)</a></li>
+      <li><a href="https://clpmag.com/lab-essentials/lab-automation/autonomous-robotic-phlebotomy-system-multicenter-trial-results/" target="_blank" rel="noopener noreferrer">2. Vitestro Aletta 다기관 ADOPT 임상 결과 (CLP Magazine, 2026.07.30)</a></li>
+      <li><a href="https://www.tandfonline.com/doi/full/10.2147/MDER.S639534?af=R" target="_blank" rel="noopener noreferrer">3. 바늘 추적 휴대용 초음파 전향적 임상 연구 (MDER, doi:10.2147/MDER.S639534)</a></li>
+      <li><a href="https://www.bbraunusa.com/en/products-and-partnerships/smart-infusion/vascular-access/introcan-safety-peripheral-iv-catheters/introcan-safety--2-deep-access-iv-catheter-with-multi-access-blo.html" target="_blank" rel="noopener noreferrer">4. B. Braun Introcan Safety 2 Deep Access 64 mm 제품 사양</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13170313/" target="_blank" rel="noopener noreferrer">5. 대용량 모세혈관 채혈 기기(Tasso+, TAP, MiniDraw) 리뷰 (PMC13170313)</a></li>
+      <li><a href="https://www.hira.or.kr/download.do?src=/share/intranet/simsabank/paystd/2024/02/07/1/RV202402079602267&fnm=%28%EC%A0%9C2024-22%ED%98%B8%29%2B%EC%B4%88%EC%9D%8C%ED%8C%8C%EA%B2%80%EC%82%AC%2B%EA%B8%89%EC%97%AC%EA%B8%B0%EC%A4%80%2B%EA%B4%80%EB%A0%A8%2B%EC%A7%88%EC%9D%98%EC%9D%91%EB%8B%B5%28%EC%A0%84%EC%B2%B4%ED%95%A9%EB%B3%B8%29.pdf" target="_blank" rel="noopener noreferrer">6. 건강보험심사평가원 초음파검사 급여기준 질의응답 (유도초음파 안내)</a></li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    기준 시점: 2026년 12월 &middot; 외부 CDN 의존성 없는 단일 HTML 파일 (모바일·PC·인앱 브라우저 호환)
+  </footer>
+</main>
+
+<script>
+  const simData = {
+    usgpiv: {
+      badgeClass: 'badge-best',
+      badgeText: '초고도 비만 최상 (표준)',
+      title: '고주파 선형 초음파(USGPIV) + 64 mm 장형 카테터',
+      desc: '수 cm 깊이의 심부 척측·요측피정맥을 실시간 단축/장축 영상으로 확인하며 천자합니다. 64 mm 장형 카테터를 사용하면 45도 천자 시에도 혈관 내 잔존 길이(2.75 cm 이상)를 안정적으로 확보할 수 있습니다.',
+      metrics: [
+        '<strong>유효 깊이:</strong> 수 cm 이상 (고주파 10–15 MHz 선형 프로브)',
+        '<strong>대표 장비:</strong> Butterfly iQ3, GE Vscan Air, SONON 500L + B. Braun Deep Access 64 mm',
+        '<strong>근거 수준:</strong> ★★★★★ (INS·ACEP·AIUM 가이드라인 표준 권고)'
+      ]
+    },
+    std: {
+      badgeClass: 'badge-warn',
+      badgeText: '초고도 비만 주의 (일탈 위험)',
+      title: '표준 말초정맥 카테터 (30–32 mm)',
+      desc: '피부–정맥 수직 거리가 1.5–2.5 cm를 넘는 초고도 비만 환자에서 45도 각도로 천자할 경우, 혈관 내 잔존 길이가 1 cm 미만으로 짧아져 조기 일탈(dislodgement) 및 침윤(infiltration)이 빈발합니다.',
+      metrics: [
+        '<strong>유효 도달:</strong> 45도 천자 기준 수직 깊이 약 1.5 cm 초과 시 잔존 길이 부족',
+        '<strong>임상 한계:</strong> 초음파로 천자에 성공하더라도 수액 주입 중 조기 실패율 상승',
+        '<strong>대안:</strong> 50–64 mm 장형 말초정맥 카테터(Ultra-long PIVC) 사용 권장'
+      ]
+    },
+    nir: {
+      badgeClass: 'badge-bad',
+      badgeText: '초고도 비만 부적합 (깊이 한계)',
+      title: '근적외선 정맥투시기 (NIR Vein Finder)',
+      desc: '헤모글로빈의 근적외선 흡수 특성을 이용해 표재 정맥 지도를 피부에 투사하지만, 최대 투과 깊이가 약 10 mm에 불과해 두꺼운 피하지방층 아래의 심부 정맥은 보이지 않습니다.',
+      metrics: [
+        '<strong>유효 깊이:</strong> 최대 약 10 mm (표재 정맥 전용)',
+        '<strong>대표 장비:</strong> AccuVein AV500, VeinViewer Flex',
+        '<strong>적용 대상:</strong> 소아 DIVA군에서는 유용하나 성인 초고도 비만에서는 실효성 낮음'
+      ]
+    },
+    led: {
+      badgeClass: 'badge-bad',
+      badgeText: '초고도 비만 부적합 (깊이 한계)',
+      title: 'LED 경피투과기 (Transilluminator)',
+      desc: '피부 표면에 밀착해 고휘도 LED 빛을 투과시켜 표재 정맥을 음영으로 확인하는 방식이나, 유효 투과 깊이가 최대 6 mm 수준으로 초고도 비만 환자에서는 활용이 어렵습니다.',
+      metrics: [
+        '<strong>유효 깊이:</strong> 최대 약 6 mm',
+        '<strong>대표 장비:</strong> Veinlite 시리즈',
+        '<strong>적용 대상:</strong> 영유아·저체중 성인의 표재 정맥 천자 보조'
+      ]
+    }
+  };
+
+  function setSim(mode) {
+    ['usgpiv', 'std', 'nir', 'led'].forEach(function(k) {
+      var el = document.getElementById('sim-layer-' + k);
+      if (el) el.style.display = (k === mode) ? 'block' : 'none';
+    });
+    document.querySelectorAll('.sim-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+    });
+    var d = simData[mode];
+    var badge = document.getElementById('sim-badge');
+    badge.className = 'sim-badge ' + d.badgeClass;
+    badge.textContent = d.badgeText;
+    document.getElementById('sim-title').textContent = d.title;
+    document.getElementById('sim-desc').textContent = d.desc;
+    document.getElementById('sim-metrics').innerHTML = d.metrics.map(function(m) {
+      return '<li>' + m + '</li>';
+    }).join('');
+  }
+
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    document.querySelectorAll('.device-card').forEach(function(card) {
+      var cats = card.getAttribute('data-cat').split(' ');
+      if (cat === 'all' || cats.indexOf(cat) !== -1) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function copyLink() {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function() {
+        alert('현재 페이지 주소가 복사되었습니다.');
+      }).catch(function() {
+        prompt('아래 주소를 복사해 주세요:', url);
+      });
+    } else {
+      prompt('아래 주소를 복사해 주세요:', url);
+    }
+  }
+</script>
+</body>
+</html>
